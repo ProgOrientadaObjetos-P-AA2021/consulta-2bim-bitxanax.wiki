@@ -70,8 +70,7 @@ Si al implementar una interfaz notamos que uno o varios de los métodos no tiene
 Si la interfaz forma parte de nuestro código, debería ser dividida en varias interfaces que definan comportamientos más específicos. Debemos tener en cuenta que no pasa nada porque una clase ahora necesite implementar varias interfaces. El punto importante es que use todos los métodos definidos por esas interfaces.
 
 ## Ejemplo
-Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:ç
-``` Java
+Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:ç`` ```Java
 public interface Product {
     String name;
     int stock;
@@ -83,14 +82,14 @@ public interface Product {
 class CD implements Product {
     ...
 }
-´´´
+```
 
 El producto tiene una serie de propiedades y métodos que la clase CD sobrescribirá de algún modo.
 Pero ahora la tienda ha decidido ampliar mercado, y empezar a vender DVDs también.
 El problema es que para los DVDs la tienda necesita almacenar también la clasificación por edades, porque tiene que asegurarse de que no vende películas no adecuadas según la edad del cliente.
 Lo más directo sería simplemente añadir la nueva propiedad a la interfaz:
 
-``` Java
+```Java
 public interface Product {
     ...
     int recommendedAge;
