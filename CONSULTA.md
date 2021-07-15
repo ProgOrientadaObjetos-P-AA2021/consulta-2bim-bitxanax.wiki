@@ -8,6 +8,17 @@ Un interfaz es una lista de acciones que puede llevar a cabo un determinado obje
 * Podemos definir métodos que usen como parámetro objetos que implementen la interfaz. Basta unar el nombre de la inteerfaz como el tipo del parámetro.
 * Luego, las instancias de una clase que implemente la Interfaz, pueden tomar el lugar del argumento donde se espere alguine que implemente la interfaz.
 
+## Diferencias y semejanzas entre Clase e Interfaz
+> Una Interface tiene en común con una clase lo siguiente:
+* Puede contener métodos.
+* Se escribe en un archivo con extensión .java que debe llamarse exactamente igual que la interface.
+* Al compilar el programa, el byte-code de la Interface se guarda en un archivo .class
+> Pero una inteface se diferencia de una clase en lo siguiente:
+* No se pueden instanciar. No podemos crear objetos a partir de una Interface.
+* No contiene constructores.
+* Si contiene atributos todos deben ser public static final
+* Una interface puede heredar de varias interfaces. Con las interfaces se permite la herencia múltiple.
+
 ## Declaración de una interfaz
 La declaración de una interfaz es similar a una clase, aunque emplea la palabra reservada interface en lugar de class y no incluye ni la declaración de variables de instancia ni la implementación del cuerpo de los métodos (sólo las cabeceras).
 ```Java
@@ -17,6 +28,7 @@ public interface Interfaz {
     void sumar(int num);
     void restar(int num);
 }
+
 ```
 ## Implementación de una interfaz
 Para declarar una clase que implemente una interfaz es necesario utilizar la palabra reservada implements en la cabecera de declaración de la clase. 
@@ -34,3 +46,9 @@ public class Clase implements Interfaz {
     } 
 }
 ```
+## Herencia entre Interfaces
+![](https://2.bp.blogspot.com/-j2Q0ar7MrFo/WOKGLF6mN_I/AAAAAAAAAh8/8s0T-gQFW_EJTHm4w0pIXx6XeZOgGuuSQCLcB/s1600/Herencia_Interface_Java.jpg)
+
+## ¿Cuándo usar Interface y Abstract Class?
+* Use una clase abstracta cuando se necesita definir una plantilla para un grupo de subclases
+* Use una interfaz cuando se debe definir un rol para otras clases, independientemente del árbol de herencia de estas clases
