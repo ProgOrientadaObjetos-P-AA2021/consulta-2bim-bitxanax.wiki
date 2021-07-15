@@ -14,5 +14,23 @@ La declaración de una interfaz es similar a una clase, aunque emplea la palabra
 public interface Interfaz {
     // Escribimos los métodos que deseemos sean implementados
     // Como podemos notar, los métodos no tienen cuerpo.
-    void hacerAlgo(int num);
+    void sumar(int num);
+    void restar(int num);
 }
+```
+## Implementación de una interfaz
+Para declarar una clase que implemente una interfaz es necesario utilizar la palabra reservada implements en la cabecera de declaración de la clase. 
+Las cabeceras de los métodos (identificador y número y tipo de parámetros) deben aparecer en la clase tal y como aparecen en la interfaz implementada.
+```Java
+public class Clase implements Interfaz {
+    private int valor;
+     
+    public void sumar(int num){
+      this.valor += num;
+    }
+
+    public void restar(int num){
+      this.valor -= num;
+    } 
+}
+```
