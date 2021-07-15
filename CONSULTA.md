@@ -71,7 +71,7 @@ Si la interfaz forma parte de nuestro código, debería ser dividida en varias i
 
 ## Ejemplo
 Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:
-´´´
+``` Java
 public interface Product {
     String name;
     int stock;
@@ -89,7 +89,7 @@ Pero ahora la tienda ha decidido ampliar mercado, y empezar a vender DVDs tambi�
 El problema es que para los DVDs la tienda necesita almacenar también la clasificación por edades, porque tiene que asegurarse de que no vende películas no adecuadas según la edad del cliente.
 Lo más directo sería simplemente añadir la nueva propiedad a la interfaz:
 
-```
+``` Java
 public interface Product {
     ...
     int recommendedAge;
@@ -100,13 +100,14 @@ public interface Product {
 ¿Qué ocurre ahora con los CDs? Que se ven obligados a implementar recommendedAge, pero no van a saber qué hacer con ello, así que lanzarán una excepción.
 Además, se forma una dependencia muy fea, en la que cada vez que añadimos algo a Product, nos vemos obligados a modificar CD con cosas que no necesita.
 La alternativa es segregar las interfaces, y que cada clase utilice las que necesite. Tendríamos por tanto una interfaz nueva:
-```
+``` Java
 public interface AgeAware {
     int recommendedAge;
 }
 ```
 Ahora, si queremos crear otro producto, el cual no necesite tener una "edad recomendada" para ser consumido, no habría problema alguno, ya que cada clase podría implementar la interfaz que necesita.
-Por ejemplo:```
+Por ejemplo:
+``` Java
 class CD implements Product, AgeAware {
     ...
 }
