@@ -10,3 +10,9 @@ Un interfaz es una lista de acciones que puede llevar a cabo un determinado obje
 
 ## Declaración de una interfaz
 La declaración de una interfaz es similar a una clase, aunque emplea la palabra reservada interface en lugar de class y no incluye ni la declaración de variables de instancia ni la implementación del cuerpo de los métodos (sólo las cabeceras).
+```Java
+public interface Interfaz {
+    // Escribimos los métodos que deseemos sean implementados
+    // Como podemos notar, los métodos no tienen cuerpo.
+    void hacerAlgo(int num);
+}
