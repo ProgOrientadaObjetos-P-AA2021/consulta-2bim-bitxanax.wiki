@@ -28,11 +28,11 @@ public interface Interfaz {
     void sumar(int num);
     void restar(int num);
 }
-
 ```
 ## Implementación de una interfaz
 Para declarar una clase que implemente una interfaz es necesario utilizar la palabra reservada implements en la cabecera de declaración de la clase. 
 Las cabeceras de los métodos (identificador y número y tipo de parámetros) deben aparecer en la clase tal y como aparecen en la interfaz implementada.
+
 ```Java
 public class Clase implements Interfaz {
     private int valor;
@@ -70,7 +70,7 @@ Si al implementar una interfaz notamos que uno o varios de los métodos no tiene
 Si la interfaz forma parte de nuestro código, debería ser dividida en varias interfaces que definan comportamientos más específicos. Debemos tener en cuenta que no pasa nada porque una clase ahora necesite implementar varias interfaces. El punto importante es que use todos los métodos definidos por esas interfaces.
 
 ## Ejemplo
-Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:
+Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:ç
 ``` Java
 public interface Product {
     String name;
@@ -84,6 +84,7 @@ class CD implements Product {
     ...
 }
 ´´´
+
 El producto tiene una serie de propiedades y métodos que la clase CD sobrescribirá de algún modo.
 Pero ahora la tienda ha decidido ampliar mercado, y empezar a vender DVDs también.
 El problema es que para los DVDs la tienda necesita almacenar también la clasificación por edades, porque tiene que asegurarse de que no vende películas no adecuadas según la edad del cliente.
@@ -116,6 +117,7 @@ class DVD implements Product{
     ...
 }
 ```
+
 Como podemos observar, ahora cada producto implementa una cantidad de interfaces diferente, ya que depende de las necesidades que requieran cumplir.
 
 ## Conclusión
