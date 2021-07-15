@@ -52,3 +52,71 @@ public class Clase implements Interfaz {
 ## ¿Cuándo usar Interface y Abstract Class?
 * Use una clase abstracta cuando se necesita definir una plantilla para un grupo de subclases
 * Use una interfaz cuando se debe definir un rol para otras clases, independientemente del árbol de herencia de estas clases
+
+# Interface Segregation
+El principio de segregación de la interfaz o Interfaz Segregation establece que los clientes de un programa dado solo deberían conocer de este aquellos métodos que realmente usan, y no aquellos que no necesitan usar. Es el cuarto de los principios SOLID de la programación orientada a objetos.
+## Características principales
+* Este principio básicamente dice que los objetos no deberían verse forzados a depender de interfaces que no utilizan.
+* Divide las interfaces que son muy grandes en otras más pequeñas y adaptadas al cliente, ya que las interfaces pesadas no escalan bien.
+* Un interface lo marca el cliente que lo consume, por lo tanto no debe tener métodos que no va a utilizar.
+## El problema
+La problemática surge cuando las interfaces intentan definir más cosas de las debidas, lo que se denominan fat interfaces.
+Probablemente ocurrirá que las clases hijas acabarán por no usar muchos de esos métodos, y habrá que darles una implementación.
+Si lanzamos una excepción, es más que probable que el módulo que define esa interfaz use el método en algún momento, y esto hará fallar nuestro programa.
+El resto de implementaciones “por defecto” que podamos dar, pueden generar efectos secundarios que no esperemos, y a los que sólo podemos responder conociendo el código fuente del módulo en cuestión, cosa que no nos interesa.
+
+## ¿Cómo saber que estamos violando este principio?
+Si al implementar una interfaz notamos que uno o varios de los métodos no tienen sentido y te hace falta dejarlos vacíos o lanzar excepciones, es muy probable que estés violando este principio.
+Si la interfaz forma parte de nuestro código, debería ser dividida en varias interfaces que definan comportamientos más específicos. Debemos tener en cuenta que no pasa nada porque una clase ahora necesite implementar varias interfaces. El punto importante es que use todos los métodos definidos por esas interfaces.
+
+## Ejemplo
+Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:
+´´´
+public interface Product {
+    String name;
+    int stock;
+    int numberOfDisks;
+    Date releaseDate;
+    // Métodos a implementar ...
+}
+
+class CD implements Product {
+    ...
+}
+´´´
+El producto tiene una serie de propiedades y métodos que la clase CD sobrescribirá de algún modo.
+Pero ahora la tienda ha decidido ampliar mercado, y empezar a vender DVDs también.
+El problema es que para los DVDs la tienda necesita almacenar también la clasificación por edades, porque tiene que asegurarse de que no vende películas no adecuadas según la edad del cliente.
+Lo más directo sería simplemente añadir la nueva propiedad a la interfaz:
+
+```
+public interface Product {
+    ...
+    int recommendedAge;
+    ...
+
+}
+```
+¿Qué ocurre ahora con los CDs? Que se ven obligados a implementar recommendedAge, pero no van a saber qué hacer con ello, así que lanzarán una excepción.
+Además, se forma una dependencia muy fea, en la que cada vez que añadimos algo a Product, nos vemos obligados a modificar CD con cosas que no necesita.
+La alternativa es segregar las interfaces, y que cada clase utilice las que necesite. Tendríamos por tanto una interfaz nueva:
+```
+public interface AgeAware {
+    int recommendedAge;
+}
+```
+Ahora, si queremos crear otro producto, el cual no necesite tener una "edad recomendada" para ser consumido, no habría problema alguno, ya que cada clase podría implementar la interfaz que necesita.
+Por ejemplo:```
+class CD implements Product, AgeAware {
+    ...
+}
+
+class DVD implements Product{
+    ...
+}
+```
+Como podemos observar, ahora cada producto implementa una cantidad de interfaces diferente, ya que depende de las necesidades que requieran cumplir.
+
+## Conclusión
+El principio de segregación de interfaces nos ayuda a no obligar a ninguna clase a implementar métodos que no utiliza. Esto nos evitará problemas que nos pueden llevar a errores inesperados y a dependencias no deseadas. Además nos ayuda a reutilizar código de forma más inteligente.
+
