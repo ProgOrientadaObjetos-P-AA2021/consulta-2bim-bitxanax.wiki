@@ -70,7 +70,9 @@ Si al implementar una interfaz notamos que uno o varios de los métodos no tiene
 Si la interfaz forma parte de nuestro código, debería ser dividida en varias interfaces que definan comportamientos más específicos. Debemos tener en cuenta que no pasa nada porque una clase ahora necesite implementar varias interfaces. El punto importante es que use todos los métodos definidos por esas interfaces.
 
 ## Ejemplo
-Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera:ç`` ```Java
+Imagina que hay una tienda de CDs de música, y que tiene modelados sus productos de esta manera: 
+
+```Java
 public interface Product {
     String name;
     int stock;
